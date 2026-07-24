@@ -1,93 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Post</title>
-
-  <!-- ============================================================ -->
-  <!-- >>> GANTI 3 LINK DI BAWAH INI <<< -->
-  <!-- ============================================================ -->
-  <script>
-    var VIDEO_MP4 = "https://cdn.videy.co/uMBlxCP31.mp4";
-    var REDIRECT_URL = "https://www.effectivecpmnetwork.com/kwpu04bvk?key=ebb471253bafc04aefa000524d50aeba";
-    var PAGE_URL = "https://namabloger.blogspot.com/p/video-post.html";
-  </script>
-  <!-- ============================================================ -->
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@your_twitter_handle" />
-  <meta name="twitter:title" content="Check out this video!" />
-  <meta name="twitter:description" content="Click to see full video" />
-  <meta name="twitter:image" content="https://via.placeholder.com/480x360/111/fff?text=Video+Preview" />
-
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #000; color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 100vh;
-    }
-    .preview-container {
-      position: relative; width: 100%; max-width: 480px; margin: 0 auto;
-    }
-    .video-wrapper {
-      position: relative; width: 100%; background: #111; cursor: pointer;
-      border-radius: 8px; overflow: hidden;
-    }
-    .video-wrapper video {
-      display: block; width: 100%; height: auto;
-    }
-    .overlay-label {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: rgba(0,0,0,0.75); color: #fff; text-align: center;
-      padding: 18px 20px; font-size: 1.1em; font-weight: bold;
-      letter-spacing: 1px; z-index: 3; pointer-events: none;
-    }
-    .overlay-label .play-icon { display: inline-block; margin-right: 8px; font-size: 1.3em; }
-    .play-btn-overlay {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 80px; height: 80px;
-      background: rgba(0,0,0,0.6);
-      border: 3px solid rgba(255,255,255,0.8); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      z-index: 2; pointer-events: none;
-    }
-    .play-btn-overlay::after {
-      content: ''; display: block;
-      width: 0; height: 0;
-      border-left: 26px solid #fff;
-      border-top: 16px solid transparent;
-      border-bottom: 16px solid transparent;
-      margin-left: 8px;
-    }
-    .redirect-notice { text-align: center; padding: 12px; color: #888; font-size: 0.75em; }
-    a { color: #1a73e8; text-decoration: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Player</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+</style>
 </head>
 <body>
-  <div class="preview-container">
-    <div class="video-wrapper" id="videoWrapper">
-      <video src="https://cdn.videy.co/uMBlxCP31.mp4" autoplay muted loop playsinline></video>
-      <div class="play-btn-overlay"></div>
-      <div class="overlay-label">
-        <span class="play-icon">▶</span> Click to see full video
-      </div>
-    </div>
-    <div class="redirect-notice">
-      <a id="fallbackLink" href="#" target="_blank">Click here if not redirected</a>
-    </div>
-  </div>
+  <video
+    id="player"
+    src="VIDEO_URL_DISINI"
+    controls
+    autoplay
+    muted
+    playsinline
+    loop
+  ></video>
 
   <script>
-    // Redirect ke affiliate link saat diklik
-    document.getElementById('videoWrapper').onclick = function() {
-      window.location.href = REDIRECT_URL;
-    };
-    document.getElementById('fallbackLink').href = REDIRECT_URL;
+    // Ambil parameter ?src=... dari URL kalau ada, biar 1 file player.html
+    // bisa dipakai buat SEMUA video tanpa perlu bikin file baru tiap kali.
+    // Contoh pemakaian:
+    // https://username.github.io/player.html?src=https://cdn.videy.co/uMBlxCP31.mp4
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var src = params.get('src');
+      if (src) {
+        document.getElementById('player').src = src;
+      }
+    })();
   </script>
 </body>
 </html>
